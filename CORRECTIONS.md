@@ -10,4 +10,4 @@
 
 **What changed:** I restricted the versioned intake store to validating the structured rights Perry supplies. It checks canonical IDs and keeps each rule's link to the underlying clause for audit. Snapshot pins the validated rulebook version and the cleaned template hash.
 
-*Evidence: [Ingestion scope exchange](./transcripts/02_ingestion_scope_pushback.md).*
+![Screenshot of the ingestion scope pushback and the AI’s response](./transcripts/02_ingestion_scope_pushback.png)
