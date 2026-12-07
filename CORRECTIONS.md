@@ -11,3 +11,15 @@
 **What changed:** I restricted the versioned intake store to validating the structured rights Perry supplies. It checks canonical IDs and keeps each rule's link to the underlying clause for audit. Snapshot pins the validated rulebook version and the cleaned template hash.
 
 ![Screenshot of the ingestion scope pushback and the AI’s response](./transcripts/02_ingestion_scope_pushback.png)
+
+## 2. The Manual Formatting Trap (OOXML)
+
+**What it proposed:** When generating the Schedule of Investments (SOI) table, the AI initially focused on filtering rows, paginating at 14 rows, and calculating the totals. It suggested simply writing the numeric values into the XML.
+
+**What was wrong:** It missed the visual formatting required by Appendix A: "Negative numbers are red, in brackets. We do that by hand." If the script just writes raw numbers, they render as standard black text. The AI also didn't account for the totals row itself potentially being negative.
+
+**How I knew:** I reviewed the Appendix A notes on the SOI and realized the AI's output would look unprofessional and fail the "agency-made" fidelity test.
+
+**What changed:** The assembler must dynamically patch the `<a:t>` text to include literal parentheses, and apply `<a:rPr>` (run properties) with the template's red color hex to negative values. The underlying signed value stays intact for reconciliation.
+
+![Screenshot of the OOXML formatting pushback and the AI’s response](./transcripts/03_manual_formatting_trap.png)
