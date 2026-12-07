@@ -23,3 +23,15 @@
 **What changed:** The assembler must dynamically patch the `<a:t>` text to include literal parentheses, and apply `<a:rPr>` (run properties) with the template's red color hex to negative values. The underlying signed value stays intact for reconciliation.
 
 ![Screenshot of the OOXML formatting pushback and the AI’s response](./transcripts/03_manual_formatting_trap.png)
+
+## 3. The Second Runtime Violation
+
+**What it proposed:** While building a local simulation to verify OOXML assembly, the AI generated `verify-package.py` to validate the ZIP and XML separately from the assembler.
+
+**What was wrong:** Perry uses a TypeScript monorepo. Keeping the Python checker in the test workflow would add a second runtime, a separate dependency set, and CI setup for a check the existing Node.js stack could handle.
+
+**How I knew:** I spotted the Python file and checked §5 of the brief. The Head of Engineering said, “I’d want a very good reason before we add a second language runtime for a single feature.”
+
+**What changed:** I asked the AI to replace the script with `verify-package.ts` using the simulation’s existing `jszip` and `@xmldom/xmldom` dependencies. The checker runs separately from assembly and shares its parsing libraries. I verified it with Node’s test runner, including malformed XML and bad ZIP checksums.
+
+![Screenshot of the TypeScript-only pushback and the AI’s response](./transcripts/04_second_runtime_pushback.png)
