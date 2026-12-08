@@ -10,7 +10,9 @@
 
 ## Deliverables
 
-1. **[`DESIGN.md`](./DESIGN.md)** — System design draft. The assembly and gate deep dives, ten-week plan, and claims table are pending.
+Includes the full system design, architecture diagram, OOXML deep dives, ten-week schedule, claims table, and AI transcripts.
+
+1. **[`DESIGN.md`](./DESIGN.md)** — System design with two deep dives, the TypeScript spike, the ten-week plan, and the claims table.
 2. **[`ALTERNATIVES.md`](./ALTERNATIVES.md)** — Three approaches to the assembly engine and why OOXML assembly was chosen.
-3. **[`CORRECTIONS.md`](./CORRECTIONS.md)** — The intake scope I clarified and how the AI revised the design.
-4. **[`transcripts/`](./transcripts/)** — The supporting AI exchange.
+3. **[`CORRECTIONS.md`](./CORRECTIONS.md)** — Four AI corrections with supporting screenshots.
+4. **[`transcripts/`](./transcripts/)** — AI conversation excerpts captured in screenshots.
