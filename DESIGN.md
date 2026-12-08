@@ -33,4 +33,25 @@ Assembly must preserve the agency’s design while accounting for every part of 
 
 To reproduce the spike, use Node 22.18 or newer and run `npm ci && npm run simulate && npm run verify` from `simulations/qamar-pptx`.
 
-*The second deep dive, ten-week plan, and claims table are pending.*
+### Deep Dive 2: The Gate & AI Guardrails (HITL)
+
+**Why it’s hard.** The system must manage AI-generated commentary, IR edits, and changing facts. The planning estimate is that IR touches roughly 140 of 214 decks. Gate 1 checks the draft before IR sees it. Gate 2 checks the exact artifacts after review. The Override Store preserves supported edits across revisions, and a release ticket controls the manual handoff to the portal.
+
+**Worked case from Appendix B — LP-0031 and the Dunmarrow restatement.** On Monday, IR edits LP-0031’s Fund II cover note and adds a Dunmarrow sentence citing the previously approved EUR display amount. The edited draft clears Gate 2 and IR gets a PDF-only release ticket. On Wednesday, Finance signs off the complete administrator file, restating Dunmarrow’s fair value to USD 9.8m. IR then attempts to upload Monday’s PDF.
+
+1. **Gate 1 checks the pre-IR draft.** The commentary worker receives only the facts and fields authorized by the PackPlan. Each commentary claim must be supported by its source bindings and permitted for this LP. Gate 1 also checks the assembled draft for disclosure, numeric accuracy, and fidelity. Record the exact PPTX hash and base revision before IR downloads it.
+2. **Capture IR edits in the Override Store.** Compare the returned file with the exact downloaded base. Store supported edits against stable target IDs with their dependencies. The cover-note edit can carry forward if its facts and review context remain valid. The Dunmarrow sentence depends on the approved EUR display value, including its USD valuation and FX inputs. If an edit cannot be mapped safely, send it to HOLD for review.
+3. **Invalidate the old ticket when the restatement becomes active.** Stage the signed-off Snapshot v+1, then make it active and advance the affected releases’ authorization version in the same transaction. A ticket is valid only for the current authorization version, so Monday’s ticket becomes unusable at activation. Wednesday’s PackPlan can still be pending or fail to compile. Once it compiles, regenerate affected slides, carry forward the compatible cover-note edit, and route the stale Dunmarrow sentence to IR with the new Finance-approved EUR display value.
+4. **Run Gate 2 on the final files and check again at manual handoff.** Rerender the accepted Wednesday revision. Check subject and field authorization across sections, compare financial values in text boxes and SOI cells against the new PackPlan, and reconcile each editable chart’s approved series, cache, and embedded workbook. Check the matching PDF too. Issue a PDF-only ticket bound to the revision, file hash, and verified portal recipient. The pre-upload workflow checks those details and the current authorization version immediately before IR uploads. Wednesday’s check refuses Monday’s PDF even if the successor is still pending. This refusal is enforced in Perry’s workflow. An upload made directly in the portal outside that workflow requires a portal-side control to block it technically.
+
+**Authority.** IR owns wording and presentation. Finance owns authoritative figures. Legal owns entitlement ambiguity. An unresolved issue goes to **HOLD** with a named owner and deadline.
+
+**How it fails**
+
+- **Post-IR cross-section leak.** In a negative test, Gate 1 passes a clean deck. IR later adds a sentence about a Japanese investment entering covenant negotiations and a table identifying Kiso. Gate 2 considers both sections together and blocks release if the combined disclosure is unauthorized.
+- **Wrong EUR text box.** The chart comparison can pass while a text box says €10m. Gate 2 compares the amount and scope in the final PPTX and PDF against the approved EUR display value for the restated USD 9.8m in Wednesday’s PackPlan.
+- **Stale manual upload.** Monday’s file and ticket fail the current authorization-version check as soon as Snapshot v+1 activates, even if compilation hangs or fails.
+- **Wrong delivery format.** The pre-upload check refuses an internal PPTX attached to LP-0031’s PDF-only ticket.
+- **Arithmetic residual.** Gate 2 blocks direct disclosure. Where an authorized LP-specific annex and the official fund overview can be compared, it measures and logs the residual at delivered precision. It passes only within counsel’s policy and routes excess precision to the release owner.
+
+*The ten-week plan and claims table are pending.*
