@@ -54,4 +54,25 @@ To reproduce the spike, use Node 22.18 or newer and run `npm ci && npm run simul
 - **Wrong delivery format.** The pre-upload check refuses an internal PPTX attached to LP-0031’s PDF-only ticket.
 - **Arithmetic residual.** Gate 2 blocks direct disclosure. Where an authorized LP-specific annex and the official fund overview can be compared, it measures and logs the residual at delivered precision. It passes only within counsel’s policy and routes excess precision to the release owner.
 
-*The ten-week plan and claims table are pending.*
+## The Ten Weeks
+
+Two engineers have about 15 engineer-weeks available across ten weeks after accounting for Perry’s support rota. The schedule allocates 13.5 engineer-weeks before live delivery, including Week 1 qualification and the full Week 8 rehearsal, and 1.5 engineer-weeks for live Q4 support.
+
+| Weeks | Focus | Engineer-weeks |
+|---|---|---:|
+| 1 | **Spikes and template qualification.** Prove OOXML assembly on a synthetic template. Agree who checks v7 on the customer side, which export route to use, and how to handle the house font. | 2.0 |
+| 2–3 | **Snapshot and policy.** Build immutable snapshots, approved FX calculation, the PackPlan compiler, and the Dependency Map. | 2.5 |
+| 4–5 | **Core assembly.** Build the JSZip package writer, allow-list assembler, and DOM patchers for text and tables. | 3.0 |
+| 6 | **Charts and navigation.** Check chart data against the approved series, cache, and embedded workbook. Rebuild pagination and navigation after filtering. | 2.0 |
+| 2–3 and 7 | **Gates and release.** Use 0.5 engineer-weeks in Weeks 2–3 to define gate contracts and ticket invariants. Use 2.0 in Week 7 to integrate Gate 1, Gate 2, the Override Store, and the manual Release Ticket workflow. | 2.5 |
+| 8 | **Q4 rehearsal.** Run all 214 LP–fund commitments. Exercise a complete restatement and manual reissue, and measure IR’s exception workload. | 1.5 |
+| 9–10 | **Live Q4 support.** Both engineers support the full release workflow in either week, from sign-off through portal delivery, as the actual sign-off date dictates. Week 10 also covers reissues and audit reconciliation. | 1.5 |
+| **Total** | **Qualification, build, rehearsal, and live support** | **15.0** |
+
+**What won’t be ready for Q4**
+
+- **Self-serve template upload.** Q4 is scoped to the qualified v7 manifest. Self-serve onboarding for the Q1 customers remains deferred.
+- **Fully automated PowerPoint visual validation.** Gate 2 checks structural integrity and artifact content. IR opens a sample in desktop PowerPoint to verify agency fidelity, including animation and SmartArt where supported.
+- **Automated portal uploads.** IR manually uploads with a valid Release Ticket and verifies delivery.
+
+*The claims table is pending.*
