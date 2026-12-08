@@ -21,7 +21,7 @@ Assembly must preserve the agency’s design while accounting for every part of 
 2. **Lay out the complete deck before writing it.** Expand the plan into slide instances. Paginate the authorized SOI rows at 14 per slide using the qualified layout and bind the approved total for the schedule’s scope. Retain the official fund overview. Once slide order is fixed, assign slide IDs and relationship IDs, then rebuild the contents, page numbers, menu links, and “Back to portfolio” links. Place any plan-selected disclaimer paragraph, such as the additional paragraph for the two Swiss LPs, before checking the slide for overflow.
 3. **Patch the approved XML.** Locate each target by its qualified slot and use `@xmldom/xmldom` for namespace-aware edits. For negative SOI values, including totals, write literal parentheses and apply the template’s approved red to the numeric text run. Keep the signed source value for reconciliation and preserve the total row’s typography and borders. Populate each qualified editable chart’s series references, cache, and clean embedded workbook from the same authorized data so “Edit Data” opens the matching values.
 4. **Write a fresh PPTX ZIP.** Serialize the ordered slide list into `ppt/presentation.xml` and write the corresponding slide relationships. Package the approved dependencies and content-type declarations with JSZip. Qamar’s output contains no Pellory slide part or relationship to it. Audit the full package inventory, including notes and nested workbooks, for unauthorized content.
-5. **Hand off to Gate 1.** Render the PPTX to PDF and pass both files, their hashes, and the expected inventory to Gate 1. A missing slot, dangling relationship, unexpected part, or clipped required footer puts the affected pack on HOLD. The system owner handles template defects, Finance handles reconciliation discrepancies, and Legal handles entitlement conflicts.
+5. **Hand off to Gate 1.** Send Gate 1 the draft PPTX, its hash, the expected inventory, and a draft PDF if the preview route is qualified. A missing slot, dangling relationship, unexpected part, or clipped required footer puts the affected pack on HOLD. The system owner handles template defects, Finance handles reconciliation discrepancies, and Legal handles entitlement conflicts.
 
 **Failure cases**
 
@@ -42,7 +42,7 @@ To reproduce the spike, use Node 22.18 or newer and run `npm ci && npm run simul
 1. **Gate 1 checks the pre-IR draft.** The commentary worker receives only the facts and fields authorized by the PackPlan. Each commentary claim must be supported by its source bindings and permitted for this LP. Gate 1 also checks the assembled draft for disclosure, numeric accuracy, and fidelity. Record the exact PPTX hash and base revision before IR downloads it.
 2. **Capture IR edits in the Override Store.** Compare the returned file with the exact downloaded base. Store supported edits against stable target IDs with their dependencies. The cover-note edit can carry forward if its facts and review context remain valid. The Dunmarrow sentence depends on the approved EUR display value, including its USD valuation and FX inputs. If an edit cannot be mapped safely, send it to HOLD for review.
 3. **Invalidate the old ticket when the restatement becomes active.** Stage the signed-off Snapshot v+1, then make it active and advance the affected releases’ authorization version in the same transaction. A ticket is valid only for the current authorization version, so Monday’s ticket becomes unusable at activation. Wednesday’s PackPlan can still be pending or fail to compile. Once it compiles, regenerate affected slides, carry forward the compatible cover-note edit, and route the stale Dunmarrow sentence to IR with the new Finance-approved EUR display value.
-4. **Run Gate 2 on the final files and check again at manual handoff.** Rerender the accepted Wednesday revision. Check subject and field authorization across sections, compare financial values in text boxes and SOI cells against the new PackPlan, and reconcile each editable chart’s approved series, cache, and embedded workbook. Check the matching PDF too. Issue a PDF-only ticket bound to the revision, file hash, and verified portal recipient. The pre-upload workflow checks those details and the current authorization version immediately before IR uploads. Wednesday’s check refuses Monday’s PDF even if the successor is still pending. This refusal is enforced in Perry’s workflow. An upload made directly in the portal outside that workflow requires a portal-side control to block it technically.
+4. **Run Gate 2 on the final files and check again at manual handoff.** IR exports a new PDF from the accepted Wednesday PPTX revision. Check subject and field authorization across sections, compare financial values in text boxes and SOI cells against the new PackPlan, and reconcile each editable chart’s approved series, cache, and embedded workbook. Check the matching PDF too. Issue a PDF-only ticket bound to the revision, file hash, and verified portal recipient. The pre-upload workflow checks those details and the current authorization version immediately before IR uploads. Wednesday’s check refuses Monday’s PDF even if the successor is still pending. This refusal is enforced in Perry’s workflow. An upload made directly in the portal outside that workflow requires a portal-side control to block it technically.
 
 **Authority.** IR owns wording and presentation. Finance owns authoritative figures. Legal owns entitlement ambiguity. An unresolved issue goes to **HOLD** with a named owner and deadline.
 
@@ -54,44 +54,62 @@ To reproduce the spike, use Node 22.18 or newer and run `npm ci && npm run simul
 - **Wrong delivery format.** The pre-upload check refuses an internal PPTX attached to LP-0031’s PDF-only ticket.
 - **Arithmetic residual.** Gate 2 blocks direct disclosure. Where an authorized LP-specific annex and the official fund overview can be compared, it measures and logs the residual at delivered precision. It passes only within counsel’s policy and routes excess precision to the release owner.
 
+## PDF Production & Fonts
+
+**Export route.** IR exports final PDFs from the accepted PPTX revision using licensed desktop PowerPoint. Hartwell Sans is installed on five IR and design laptops. Until qualified, a Linux export can substitute the font and change line breaks or shrink-to-fit behavior. Use LibreOffice for internal draft previews where it is qualified.
+
+**Week 1 test.** Export the same representative v7 slide in LibreOffice and IR’s PowerPoint. Check font substitution, the long LP footer, overflow, and shrink-to-fit. Measure IR’s export workload during the 214-pack rehearsal.
+
+**Server fallback.** If server export is needed, confirm that the Hartwell Sans license permits the intended Linux use and PDF embedding, then qualify fonts, layout, and output. If the approved render route is unavailable, HOLD the affected pack.
+
+**Gate 2 binding.** IR uploads the exported PDF against the accepted PPTX revision. Gate 2 checks both artifacts, including page order and approved content, and records the exact PDF hash alongside the PPTX revision hash. A replacement or re-export requires a new check before the manual handoff.
+
+## Appendix B Concrete Cases
+
+- **Caldera (LP-0058).** The aggregates-only reduced-disclosure rule conflicts with side letter s.4.2 on company-level valuations. The joinder is unsigned. Compile each affected fund separately and route the unresolved entitlement to Legal on HOLD before generation.
+- **Hoshikawa (LP-0166).** Build the authorized Opportunities Fund I look-through annex in JPY, excluding Vantrel. Keep the official fund overview and measure any inferable residual at delivered precision against counsel’s rule.
+- **Oskervale (LP-0119).** Compile the three fund packs separately. Include each authorized look-through annex and withhold financial fields that require a signed joinder. The PackPlan sets the approved annex scope.
+- **Ångström & Søn.** Normalize “ÅNGSTRÖM & SØN APS” using an explicit fold table and map the approved alias “Angstrom and Son” to the canonical ID. Keep the signed zero valuation distinct from the missing KPI submission.
+- **Pellory.** Retain the source period “FY27 Q1 (Aug–Oct)” and flag the mismatch with calendar Q3. Include the value with its actual period only if the approved cutoff and period policy permit it. Qamar’s excusal excludes Pellory regardless of period.
+- **Vantrel.** Use fund and canonical instrument IDs to keep Fund III Series B, Fund III Series C, and Opportunities Fund I Series C as separate positions. The shared company ID links them to the same company without combining the holdings.
+
 ## The Ten Weeks
 
-Two engineers have about 15 engineer-weeks available across ten weeks after accounting for Perry’s support rota. The schedule allocates 13.5 engineer-weeks before live delivery, including Week 1 qualification and the full Week 8 rehearsal, and 1.5 engineer-weeks for live Q4 support.
+Two engineers have about 15 engineer-weeks available after the support rota. Stage work so overlapping rows fit the two-engineer weekly limit. Finish the full rehearsal before the first live release.
 
 | Weeks | Focus | Engineer-weeks |
 |---|---|---:|
-| 1 | **Spikes and template qualification.** Prove OOXML assembly on a synthetic template. Agree who checks v7 on the customer side, which export route to use, and how to handle the house font. | 2.0 |
-| 2–3 | **Snapshot and policy.** Build immutable snapshots, approved FX calculation, the PackPlan compiler, and the Dependency Map. | 2.5 |
-| 4–5 | **Core assembly.** Build the JSZip package writer, allow-list assembler, and DOM patchers for text and tables. | 3.0 |
-| 6 | **Charts and navigation.** Check chart data against the approved series, cache, and embedded workbook. Rebuild pagination and navigation after filtering. | 2.0 |
-| 2–3 and 7 | **Gates and release.** Use 0.5 engineer-weeks in Weeks 2–3 to define gate contracts and ticket invariants. Use 2.0 in Week 7 to integrate Gate 1, Gate 2, the Override Store, and the manual Release Ticket workflow. | 2.5 |
-| 8 | **Q4 rehearsal.** Run all 214 LP–fund commitments. Exercise a complete restatement and manual reissue, and measure IR’s exception workload. | 1.5 |
-| 9–10 | **Live Q4 support.** Both engineers support the full release workflow in either week, from sign-off through portal delivery, as the actual sign-off date dictates. Week 10 also covers reissues and audit reconciliation. | 1.5 |
-| **Total** | **Qualification, build, rehearsal, and live support** | **15.0** |
+| 1 | OOXML spike and customer-side v7 PDF export and font comparison. | 1.5 |
+| 2–3 | Ingestion, entity matching, fiscal period and KPI normalization, and approved FX. | 2.5 |
+| 3–4 | PackPlan compiler, dependency mapping, and conflict routing. | 2.0 |
+| 5–6 | Allow-list OOXML assembly, chart cache and workbook checks, SOI pagination, and navigation. | 3.0 |
+| 7 | Bounded commentary generation and claim validation. | 1.5 |
+| 7–8 | Gates, minimal IR review UI, overrides, and release tickets. Allocate 0.5 in Week 7 and 1.5 in Week 8. | 2.0 |
+| 8–10 | Allocate 0.5 in Week 8 to rehearse the complete release and one reissue. Reserve 2.0 across Weeks 9–10 for sign-off, generation, IR review, gate checks, manual portal delivery, and audit reconciliation. | 2.5 |
+| **Total** | | **15.0** |
 
-**What won’t be ready for Q4**
+**Cost.** The target price is $1,500 per cycle. Use $15 per cycle as a provisional commentary budget. Validate it with measured calls, token counts, cache hits, and current rates. Measure rendering, storage, and IR handling separately in the rehearsal.
 
-- **Self-serve template upload.** Q4 is scoped to the qualified v7 manifest. Self-serve onboarding for the Q1 customers remains deferred.
-- **Fully automated PowerPoint visual validation.** Gate 2 checks structural integrity and artifact content. IR opens a sample in desktop PowerPoint to verify agency fidelity, including animation and SmartArt where supported.
-- **Automated portal uploads.** IR manually uploads with a valid Release Ticket and verifies delivery.
+**Q4 and Q1 scope.** Q4 uses one qualified v7 template, desktop review for visual fidelity, and manual portal uploads. A versioned template manifest lets the team map future layouts, slots, and dependencies through configuration where the existing capabilities suffice. Each customer template still needs qualification. Self-serve onboarding stays outside Q4.
 
 ## Claims Table
 
-The table distinguishes customer-confirmed rules, results verified on the local synthetic fixture, and assumptions that still need v7 or live-workflow evidence.
+**Customer-Confirmed (Verified)** comes from Perry’s email replies. **Local Test Results (Verified)** applies to the synthetic fixture. **Assumptions** require real v7 PowerPoint, PDF export, or rehearsal evidence.
 
 | Claim | Status | Evidence or acceptance test |
 |---|---|---|
-| **Customer rules** | | |
+| **Customer-Confirmed (Verified)** | | |
 | The fund overview uses official fund figures. The look-through annex applies LP-specific excusals. | **Verified** | Perry’s Dec 7 email reply. |
 | A restatement advances the Snapshot only on receipt of the complete, signed-off administrator file. | **Verified** | Perry’s Dec 7 email reply. |
 | IR edits roughly 140 of 214 decks per cycle. | **Verified** | Perry’s Dec 7 email reply. |
 | The portal is the system of record for delivery, and IR uploads manually. | **Verified** | Perry’s Dec 7 email reply. |
-| **Synthetic spike results** | | |
+| **Local Test Results (Verified)** | | |
 | Allow-list assembly excludes seeded orphaned parts from the generated ZIP. | **Verified on synthetic fixture** | [Inventory assertions](./simulations/qamar-pptx/sim.ts#L220-L223) confirm that the seeded notes and restricted workbook are absent. |
 | The package audit rejects a dangling relationship. | **Verified on synthetic fixture** | [Dangling-target test](./simulations/qamar-pptx/sim.ts#L236-L239) removes a slide part and asserts rejection. The [ZIP/XML checker](./simulations/qamar-pptx/verify-package.ts) separately verifies checksums and XML well-formedness. |
-| **Assumptions to prove in Week 1 or Week 8** | | |
+| **Assumptions** | | |
 | A valid assembled v7 deck opens, saves, and reopens in desktop PowerPoint without repair prompts. | **Assumed** | IR manually verifies the desktop PowerPoint round trip during the Week 8 rehearsal. |
 | Real v7 slides preserve `<p:timing>` animations and SmartArt after the planned OOXML edits. | **Assumed** | Exercise representative layouts in desktop PowerPoint during Week 1 template qualification. |
 | In a qualified editable chart, “Edit Data” shows the approved series and the slide renders the same values. | **Assumed** | Check the chart cache and embedded `.xlsx` against the same approved series in the Week 1 spike and again in Week 8. |
 | Hartwell Sans can be licensed for server embedding. | **Assumed** | Perry and the customer confirm the license and permitted embedding before Week 2. |
-| All 214 commitments reach a draft disposition within four hours of usable sign-off, including assembly, render, Gate 1, and HOLD outcomes. | **Assumed** | Measure the full batch in the Week 8 rehearsal. |
+| Desktop PowerPoint exports meet the required v7 PDF fidelity, and IR can complete the manual export workload in time. | **Assumed** | Compare representative export results in Week 1. Measure manual export time and verify the exact PPTX/PDF pair in the Week 8 rehearsal. |
+| All 214 commitments reach a draft disposition within four hours of usable sign-off, including assembly, render, Gate 1, and HOLD outcomes. | **Assumed** | Measure the full batch in rehearsal before the first live release. |
