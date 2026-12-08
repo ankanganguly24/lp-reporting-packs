@@ -75,4 +75,23 @@ Two engineers have about 15 engineer-weeks available across ten weeks after acco
 - **Fully automated PowerPoint visual validation.** Gate 2 checks structural integrity and artifact content. IR opens a sample in desktop PowerPoint to verify agency fidelity, including animation and SmartArt where supported.
 - **Automated portal uploads.** IR manually uploads with a valid Release Ticket and verifies delivery.
 
-*The claims table is pending.*
+## Claims Table
+
+The table distinguishes customer-confirmed rules, results verified on the local synthetic fixture, and assumptions that still need v7 or live-workflow evidence.
+
+| Claim | Status | Evidence or acceptance test |
+|---|---|---|
+| **Customer rules** | | |
+| The fund overview uses official fund figures. The look-through annex applies LP-specific excusals. | **Verified** | Perry’s Dec 7 email reply. |
+| A restatement advances the Snapshot only on receipt of the complete, signed-off administrator file. | **Verified** | Perry’s Dec 7 email reply. |
+| IR edits roughly 140 of 214 decks per cycle. | **Verified** | Perry’s Dec 7 email reply. |
+| The portal is the system of record for delivery, and IR uploads manually. | **Verified** | Perry’s Dec 7 email reply. |
+| **Synthetic spike results** | | |
+| Allow-list assembly excludes seeded orphaned parts from the generated ZIP. | **Verified on synthetic fixture** | [Inventory assertions](./simulations/qamar-pptx/sim.ts#L220-L223) confirm that the seeded notes and restricted workbook are absent. |
+| The package audit rejects a dangling relationship. | **Verified on synthetic fixture** | [Dangling-target test](./simulations/qamar-pptx/sim.ts#L236-L239) removes a slide part and asserts rejection. The [ZIP/XML checker](./simulations/qamar-pptx/verify-package.ts) separately verifies checksums and XML well-formedness. |
+| **Assumptions to prove in Week 1 or Week 8** | | |
+| A valid assembled v7 deck opens, saves, and reopens in desktop PowerPoint without repair prompts. | **Assumed** | IR manually verifies the desktop PowerPoint round trip during the Week 8 rehearsal. |
+| Real v7 slides preserve `<p:timing>` animations and SmartArt after the planned OOXML edits. | **Assumed** | Exercise representative layouts in desktop PowerPoint during Week 1 template qualification. |
+| In a qualified editable chart, “Edit Data” shows the approved series and the slide renders the same values. | **Assumed** | Check the chart cache and embedded `.xlsx` against the same approved series in the Week 1 spike and again in Week 8. |
+| Hartwell Sans can be licensed for server embedding. | **Assumed** | Perry and the customer confirm the license and permitted embedding before Week 2. |
+| All 214 commitments reach a draft disposition within four hours of usable sign-off, including assembly, render, Gate 1, and HOLD outcomes. | **Assumed** | Measure the full batch in the Week 8 rehearsal. |
